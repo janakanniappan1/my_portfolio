@@ -42,6 +42,7 @@ export interface Achievement {
   description: string;
   skills: string[];
   verified: boolean;
+  certificateUrl?: string;
 }
 
 export interface Education {

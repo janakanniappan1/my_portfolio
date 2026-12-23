@@ -487,6 +487,28 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: "Engaged in nation-wide developer competition building digital solutions for real-world industry use cases.",
     skills: ["Problem Solving", "Software Architecture", "API Integration"],
     verified: true
+  },
+  {
+    id: "homingo-hackathon-2026",
+    title: "Homingo Hackathon / Homing Days – Online AI Hackathon 2026",
+    issuer: "Homingo",
+    date: "2026",
+    category: "HACKATHON",
+    description: "Participated in the Homing Days Online AI Hackathon 2026 (Agents Track), building ClauseGuard AI for evidence-grounded tender document analysis.",
+    skills: ["AI Agents", "FastAPI", "Gemini API"],
+    verified: true,
+    certificateUrl: "/certificates/homingo-hackathon.pdf"
+  },
+  {
+    id: "tvs-epic-8",
+    title: "TVS Credit E.P.I.C 8.0 – IT Challenge",
+    issuer: "TVS Credit",
+    date: "Participation",
+    category: "HACKATHON",
+    description: "Certificate of Participation in the TVS Credit E.P.I.C 8.0 – IT Challenge representing Bannari Amman Institute of Technology.",
+    skills: ["Problem Solving", "IT Challenge", "Software Engineering"],
+    verified: true,
+    certificateUrl: "/certificates/tvs-epic-8.pdf"
   }
 ];
 
