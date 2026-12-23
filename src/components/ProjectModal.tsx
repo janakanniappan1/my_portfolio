@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Cpu, Layers, Sparkles, AlertCircle, Rocket } from 'lucide-react';
+import { X, CheckCircle2, Cpu, Layers, Sparkles, AlertCircle, Rocket, ListChecks, UserCheck, ExternalLink, GitBranch } from 'lucide-react';
 import type { Project } from '../types';
 
 interface ProjectModalProps {
@@ -144,11 +144,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
             </div>
 
-            {/* 04 System Architecture */}
+            {/* 04 How It Works */}
+            {project.howItWorks && project.howItWorks.length > 0 && (
+              <div className="p-6 rounded-2xl bg-indigo-50/50 border border-indigo-200/80 space-y-4 text-left">
+                <div className="flex items-center gap-2 text-xs font-mono text-indigo-800 font-bold uppercase tracking-wider">
+                  <ListChecks className="w-4 h-4 text-indigo-600" />
+                  <span>04 — HOW IT WORKS</span>
+                </div>
+                <div className="space-y-2.5">
+                  {project.howItWorks.map((step, idx) => (
+                    <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white border border-indigo-100 shadow-sm">
+                      <span className="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0">
+                        {idx + 1}
+                      </span>
+                      <span className="text-xs sm:text-sm text-slate-700 leading-relaxed">{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 05 System Architecture */}
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 text-left">
               <div className="flex items-center gap-2 text-xs font-mono text-sky-800 font-bold uppercase tracking-wider">
                 <Cpu className="w-4 h-4 text-sky-600" />
-                <span>04 — SYSTEM ARCHITECTURE</span>
+                <span>05 — SYSTEM ARCHITECTURE</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.architecture.map((arch, idx) => (
@@ -160,11 +180,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
             </div>
 
-            {/* 05 Key Features */}
+            {/* 06 Key Features */}
             <div className="space-y-4 text-left">
               <div className="flex items-center gap-2 text-xs font-mono text-indigo-800 font-bold uppercase tracking-wider">
                 <Layers className="w-4 h-4 text-indigo-600" />
-                <span>05 — KEY FEATURES</span>
+                <span>06 — KEY FEATURES</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.features.map((feature, idx) => (
@@ -176,10 +196,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
             </div>
 
-            {/* 06 Technologies Used */}
+            {/* 07 Technology Stack */}
             <div className="space-y-3 text-left">
               <div className="text-xs font-mono text-slate-600 font-bold uppercase tracking-wider">
-                06 — TECHNOLOGIES
+                07 — TECHNOLOGY STACK
               </div>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
@@ -193,11 +213,62 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
             </div>
 
-            {/* 07 Outcome & Learnings */}
+            {/* 08 My Role / Contribution */}
+            {project.role && (
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-left">
+                <div className="flex items-center gap-2 text-xs font-mono text-slate-800 font-bold uppercase tracking-wider">
+                  <UserCheck className="w-4 h-4 text-indigo-600" />
+                  <span>08 — MY ROLE / CONTRIBUTION</span>
+                </div>
+                <p className="text-sm text-slate-700 font-normal leading-relaxed">
+                  {project.role}
+                </p>
+              </div>
+            )}
+
+            {/* 09 Project Links */}
+            <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3 text-left shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-mono text-slate-700 font-bold uppercase tracking-wider">
+                <ExternalLink className="w-4 h-4 text-indigo-600" />
+                <span>09 — PROJECT LINKS</span>
+              </div>
+              {project.githubUrl || project.demoUrl ? (
+                <div className="flex flex-wrap gap-3">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-mono font-bold transition-colors"
+                    >
+                      <GitBranch className="w-4 h-4" />
+                      <span>GitHub Repository</span>
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-mono font-bold transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500 font-mono">
+                  Repository and live demo links are not publicly hosted for this project.
+                </p>
+              )}
+            </div>
+
+            {/* 10 Learning Outcomes */}
             <div className="p-6 rounded-2xl bg-gradient-to-r from-indigo-50 to-sky-50 border border-indigo-200 space-y-2 text-left shadow-sm">
               <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 font-bold uppercase tracking-wider">
                 <Rocket className="w-4 h-4 text-emerald-600" />
-                <span>07 — OUTCOME & ENGINEERING LEARNINGS</span>
+                <span>10 — LEARNING OUTCOMES</span>
               </div>
               <p className="text-sm text-slate-700 font-normal leading-relaxed">
                 {project.outcome}

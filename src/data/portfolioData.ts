@@ -99,6 +99,12 @@ export const PROJECTS: Project[] = [
     longDescription: "UniSwap solves the hassle of peer-to-peer campus trading by establishing a verified, closed-loop student marketplace. It features real-time search, category filtering, instant messaging, and direct listing management designed for academic communities.",
     problem: "Students frequently sell textbooks, electronics, and dorm gear through disorganized WhatsApp groups or external public platforms with zero safety verification.",
     solution: "A localized campus platform providing authenticated user accounts, organized listing categories, instant item search, and seamless buyer-seller communication.",
+    howItWorks: [
+      "Students sign in using campus email verification.",
+      "Sellers upload product photos, descriptions, and pricing to a category.",
+      "Buyers browse, filter by category, or search listings in real time.",
+      "Interested buyers message sellers directly through real-time chat."
+    ],
     architecture: [
       "Frontend: React + Vite + CSS Glassmorphism",
       "Backend & Auth: Supabase Auth (Campus Email Verification)",
@@ -113,6 +119,7 @@ export const PROJECTS: Project[] = [
       "User Profile & Listing Status Management"
     ],
     technologies: ["React", "Vite", "JavaScript", "HTML/CSS", "Supabase", "Supabase Realtime", "Lucide React"],
+    role: "Contributed to full-stack web development, Supabase authentication and database integration, and responsive marketplace UI implementation.",
     outcome: "Created an intuitive student-centered web app with instant sub-100ms search filtering and real-time listing updates.",
     highlights: ["Campus Email Verification", "Real-time Messaging", "Responsive Glass UI"],
     previewType: "uniswap"
@@ -127,6 +134,12 @@ export const PROJECTS: Project[] = [
     longDescription: "Extracting handwritten text accurately from paper images is a complex challenge due to varying handwriting styles, line angles, and paper noise. This project implements an end-to-end ML pipeline utilizing OpenCV image preprocessing and CRNN+CTC models for accurate sequence recognition.",
     problem: "Manual digitization of handwritten notes, forms, and handwritten exam sheets is extremely tedious and prone to human transcription errors.",
     solution: "An automated multi-stage computer vision workflow that cleans source camera images, isolates text bounding boxes, decodes sequential characters using CRNN, and exports structured digital text.",
+    howItWorks: [
+      "Capture or upload an image of a handwritten page.",
+      "OpenCV cleans noise, adjusts contrast, and deskews text lines.",
+      "PaddleOCR detects and isolates text regions.",
+      "A CRNN + CTC deep learning model recognizes character sequences and outputs digital text."
+    ],
     architecture: [
       "Stage 1: Camera/Image Ingestion & Binarization",
       "Stage 2: Adaptive Thresholding & Deskew (OpenCV)",
@@ -143,6 +156,7 @@ export const PROJECTS: Project[] = [
       "Exportable JSON & Clean Text Format"
     ],
     technologies: ["Python", "TensorFlow", "Keras", "CRNN", "CTC", "OpenCV", "PaddleOCR"],
+    role: "Designed and implemented the image preprocessing pipeline, CRNN+CTC model training/inference workflow, and text output formatting.",
     outcome: "Built an intelligent end-to-end pipeline that transforms raw camera photos of handwritten paper into structured machine-readable text.",
     highlights: ["6-Stage Vision Pipeline", "CRNN + CTC Deep Learning", "Export to Structured JSON"],
     previewType: "ocr"
@@ -150,59 +164,246 @@ export const PROJECTS: Project[] = [
   {
     id: "cga-guidance",
     title: "Career Guidance Application (CGA)",
-    subtitle: "Placement & Skill Support System",
-    tagline: "An intelligent career guidance and placement support application.",
+    subtitle: "Intelligent Decision Support System for Career Guidance",
+    tagline: "AI-powered career exploration and placement support for students.",
     category: "MOBILE",
-    description: "A mobile application centered on career exploration, placement preparation, personalized skill recommendations, and academic progress tracking.",
-    longDescription: "CGA guides engineering students through structured career roadmaps, identifying skill gaps based on target industry roles, recommending preparation tracks, and monitoring placement readiness metrics.",
-    problem: "Students often struggle to identify exact industry skill requirements and lack structured tracking for placement preparation.",
-    solution: "A mobile-first application offering personalized career tracks, skill gap analysis, interview preparation modules, and progress visualization.",
+    description: "An Intelligent Decision Support System for Career Guidance and Placement, designed to help students explore suitable career opportunities and make informed career decisions.",
+    longDescription: "CGA is an Android-based career guidance application that uses AI capabilities to assist students in exploring career paths and making better career-related decisions. Built with Kotlin, Jetpack Compose, Material 3, and MVVM architecture, it connects student profiles with AI-driven career assistance.",
+    problem: "Students often struggle to identify suitable career paths, understand industry skill expectations, and organize their placement preparation effectively.",
+    solution: "A dedicated Android application combining structured student onboarding, career track exploration, progress tracking, and Gemini API-powered career guidance backed by Supabase.",
+    howItWorks: [
+      "Students complete onboarding and set up their academic profile (college, department, and year).",
+      "The app presents structured career tracks, skill tags, and daily preparation goals.",
+      "Students interact with AI-powered career assistance via the Gemini API for personalized guidance.",
+      "Progress, streaks, and student data are persisted and managed through Supabase."
+    ],
     architecture: [
-      "UI Layer: Mobile Responsive UI Mockup Engine",
-      "State Management: Modular Local & Remote State Store",
-      "Recommendation Logic: Skill Alignment & Track Mapper",
-      "Progress Tracker: Analytics & Score Engine"
+      "Mobile Client: Android (Kotlin, Jetpack Compose, Material 3)",
+      "Pattern: MVVM Architecture + Repository Pattern",
+      "AI Layer: Gemini API for Career Guidance Assistance",
+      "Backend & Storage: Supabase"
     ],
     features: [
-      "Personalized Career Track Discovery",
-      "Targeted Skill Gap Analysis Dashboard",
-      "Placement Preparation Modules & Quiz Tracker",
-      "Interactive Progress Tracking Radar",
-      "Resource Recommendations based on CGPA & Specialization"
+      "AI-powered career guidance",
+      "Career-related assistance using Gemini API",
+      "Student-oriented guidance experience",
+      "Modern Android interface with Material 3",
+      "Backend integration using Supabase"
     ],
-    technologies: ["React", "JavaScript", "HTML5/CSS3", "Mobile UI Architecture", "Lucide React"],
-    outcome: "Engineered an intuitive mobile application layout facilitating structured placement prep for college undergraduates.",
-    highlights: ["Mobile First Design", "Skill Gap Analytics", "Structured Preparation Tracks"],
+    technologies: ["Android Development", "Kotlin", "MVVM Architecture", "Supabase", "Gemini API", "Material 3"],
+    role: "Led Android application development in Kotlin using MVVM and Material 3, integrated Gemini API capabilities for career assistance, and connected backend services via Supabase.",
+    outcome: "Gained hands-on experience building a structured multi-screen Android app with MVVM architecture, Material 3 theming, AI API integration, and cloud backend connectivity.",
+    highlights: ["Kotlin + Material 3", "Gemini API Guidance", "Supabase Backend"],
     previewType: "cga"
   },
   {
     id: "fake-news-ai",
-    title: "Fake News AI Detection",
-    subtitle: "Misinformation & Credibility Classifier",
-    tagline: "AI-driven NLP system for detecting online fake news.",
+    title: "Fake News Detection",
+    subtitle: "OCR & Live Claim Verification System",
+    tagline: "Verifying news claims from images using OCR, NLP, and live sources.",
     category: "AI / ML",
-    description: "An AI-powered natural language processing system that analyzes news articles, claims, and headlines to classify authenticity and compute credibility scores.",
-    longDescription: "With the rapid propagation of sensationalized and fabricated news online, automated verification tools are vital. This AI system analyzes textual patterns, linguistic cues, sentiment bias, and TF-IDF / BERT representations to detect misleading articles with high confidence.",
-    problem: "Unverified viral articles and fake news spread rapidly on social media, making manual fact-checking insufficient for real-time information verification.",
-    solution: "An intelligent machine learning pipeline that parses headline and body text, runs n-gram TF-IDF and transformer embeddings, and outputs a detailed authenticity score with highlighted suspicious phrases.",
+    description: "A machine learning and NLP project focused on identifying potentially fake and genuine news content by extracting text from news images and cross-checking claims against live sources.",
+    longDescription: "The project explores the application of machine learning and NLP techniques to classify and verify news content. Users can upload a news image or capture one via camera in Streamlit; PaddleOCR extracts the text, spaCy extracts named entities, SentenceTransformers computes semantic similarity, and the system cross-references claims against Fact Check API, NewsAPI, GDELT, and Wikipedia.",
+    problem: "Misleading news screenshots and unverified claims circulate rapidly online, making manual verification slow and difficult for everyday readers.",
+    solution: "An automated Streamlit verification pipeline that extracts text from news images with PaddleOCR, analyzes key entities and semantic similarity with NLP models, and checks claims against live news and fact-checking sources.",
+    howItWorks: [
+      "Upload a news image or capture one using the built-in camera input.",
+      "PaddleOCR extracts the headline and article text from the image.",
+      "spaCy identifies key people, organizations, locations, and events to form search queries.",
+      "SentenceTransformers (PyTorch) compares the claim semantically against live results from Fact Check API, NewsAPI, GDELT, and Wikipedia."
+    ],
     architecture: [
-      "Data Processing: Text Normalization, Tokenization & Stop-word Removal",
-      "Feature Extraction: TF-IDF Vectorization & Sentence Embeddings",
-      "Classification Engine: Logistic Regression / BERT Sequence Classifier",
-      "Scoring Module: Confidence Matrix & Linguistic Bias Detection",
-      "Dashboard UI: Interactive Analysis Console"
+      "Frontend UI: Streamlit (Image Upload & Camera Input)",
+      "OCR Engine: PaddleOCR + Pillow",
+      "NLP & Embeddings: spaCy NER + SentenceTransformers (PyTorch)",
+      "Verification Sources: Fact Check API, NewsAPI, GDELT, Wikipedia"
     ],
     features: [
-      "Instant Text & Headline Authenticity Scoring",
-      "Sensationalism & Clickbait Sentiment Analysis",
-      "Linguistic Pattern & Entity Extraction",
-      "Visual Confidence Gauge & Explanation Metrics",
-      "Interactive Web Console for Real-time Claim Verification"
+      "Image upload and camera capture for news screenshots",
+      "Text extraction from news images using PaddleOCR",
+      "Named entity extraction and query building with spaCy",
+      "Semantic claim matching via SentenceTransformers and PyTorch",
+      "Live cross-verification with Fact Check API, NewsAPI, GDELT, and Wikipedia"
     ],
-    technologies: ["Python", "TensorFlow", "Scikit-Learn", "NLTK", "React", "FastAPI"],
-    outcome: "Developed an interactive NLP engine that provides clear, metric-backed news credibility evaluations.",
-    highlights: ["NLP Text Analysis", "Authenticity Score Gauge", "Linguistic Bias Detection"],
+    technologies: ["Python", "Streamlit", "PaddleOCR", "spaCy", "SentenceTransformers", "PyTorch", "NewsAPI", "GDELT"],
+    role: "Built the Streamlit verification interface, integrated PaddleOCR text extraction, and implemented the spaCy + SentenceTransformers claim-matching and multi-source lookup pipeline.",
+    outcome: "Explored combining computer vision (OCR), transformer-based semantic similarity, named entity recognition, and live external APIs for practical misinformation verification.",
+    highlights: ["PaddleOCR + spaCy", "SentenceTransformers", "Live Fact-Check APIs"],
     previewType: "fakenews"
+  },
+  {
+    id: "packcheck-ai",
+    title: "PackCheck AI – AI-Powered Packaged Product Compliance Checker",
+    subtitle: "Mobile Label Capture & OCR-to-Excel Pipeline",
+    tagline: "Capturing and extracting packaged product label information to Excel.",
+    category: "AI / ML",
+    description: "An OCR-based solution designed to capture and extract information from packaged product labels.",
+    longDescription: "PackCheck AI simplifies the process of extracting information from packaged product labels. Users capture the backside label of a product using an Android mobile application built with Kotlin and CameraX. The image is sent over local Wi-Fi to a Python FastAPI backend, where PaddleOCR extracts the text, parses structured product fields, and exports records and processing logs into Excel workbooks.",
+    problem: "Manually reading and transcribing details from packaged product labels into spreadsheets is slow, repetitive, and prone to data-entry mistakes.",
+    solution: "A streamlined mobile-to-backend OCR pipeline where a CameraX Android app captures label photos and a FastAPI + PaddleOCR server automatically extracts text and writes structured rows to Excel.",
+    howItWorks: [
+      "Open the Android app and capture a photo of the product's backside label using CameraX.",
+      "The app sends the confirmed image to the Python FastAPI server over local Wi-Fi.",
+      "PaddleOCR extracts text from the stored label image and parses product fields.",
+      "The backend saves product details into product_details.xlsx and records execution status in processing_logs.xlsx."
+    ],
+    architecture: [
+      "Mobile Capture: Android + Kotlin + CameraX",
+      "Backend API: Python + FastAPI + Uvicorn",
+      "OCR & Vision: PaddleOCR + OpenCV + Pillow",
+      "Output Storage: OpenPyXL (product_details.xlsx & processing_logs.xlsx)"
+    ],
+    features: [
+      "Capture product label images using a mobile camera",
+      "Extract text using PaddleOCR",
+      "Process extracted information through FastAPI",
+      "Export product details into Excel",
+      "Maintain processing logs in a separate Excel file"
+    ],
+    technologies: ["Android", "Kotlin", "CameraX", "Python", "FastAPI", "PaddleOCR", "OpenCV", "Excel"],
+    role: "Developed the FastAPI backend service, integrated PaddleOCR text extraction and OpenPyXL Excel logging, and connected the CameraX Android capture flow.",
+    outcome: "Learned how to connect an Android CameraX client with a local FastAPI server, tune PaddleOCR for packaging text, and automate structured Excel workbook generation.",
+    highlights: ["CameraX Mobile Capture", "PaddleOCR + FastAPI", "Automated Excel Export"],
+    previewType: "packcheck"
+  },
+  {
+    id: "clauseguard-ai",
+    title: "ClauseGuard AI",
+    subtitle: "Tender Evidence Intelligence Agent",
+    tagline: "AI-assisted document clause analysis and evidence verification.",
+    category: "AI / ML",
+    description: "An AI-powered document analysis solution designed to help users understand and analyse important clauses in documents.",
+    longDescription: "ClauseGuard AI focuses on AI-assisted document analysis, helping users examine document clauses and obtain contextual insights. It ingests tender PDFs with page-preserving extraction, structures eligibility and risk clauses, verifies uploaded company evidence in an Evidence Vault, and provides a grounded AI Copilot with clickable PDF page citations.",
+    problem: "Complex, multi-page tender and compliance documents bury critical eligibility rules and mandatory attachments across dozens of clauses, leading to costly oversights.",
+    solution: "An evidence-grounded FastAPI and Gemini API analysis system that extracts page-numbered clauses, matches them against verified Evidence Vault documents, and flags missing or expired proof.",
+    howItWorks: [
+      "Upload a tender PDF document into the protected workspace.",
+      "The backend extracts page-numbered text and structures key requirements, dates, and risk alerts.",
+      "Upload supporting company documents to the Evidence Vault for fact and expiry extraction.",
+      "Review requirement-to-evidence matches, query the grounded AI Copilot with page citations, and export a Bid Readiness PDF report."
+    ],
+    architecture: [
+      "Frontend: Next.js + TypeScript + Tailwind CSS (HTML/CSS/JS)",
+      "Backend API: Python + FastAPI + Pydantic v2",
+      "AI Engine: Google GenAI (Gemini API)",
+      "Data & Reports: SQLite + pypdf + ReportLab PDF Export"
+    ],
+    features: [
+      "Document analysis with page-preserving PDF extraction",
+      "AI-assisted clause examination and risk alerts",
+      "Evidence-based analysis via Evidence Vault matching",
+      "Interactive web interface with clickable source citations",
+      "AI-powered insights using Gemini API and PDF report export"
+    ],
+    technologies: ["Python", "FastAPI", "Gemini API", "JavaScript", "HTML", "CSS", "SQLite"],
+    role: "Built the FastAPI backend pipelines, Gemini API structured extraction and grounded Q&A integration, SQLite persistence, and interactive web interface.",
+    outcome: "Explored grounded LLM prompting, anti-hallucination verification guards, page-level citation tracking, and structured PDF report generation.",
+    highlights: ["Page-Cited Analysis", "Evidence Vault Matching", "Gemini API Copilot"],
+    githubUrl: "https://github.com/janakanniappan1/ClauseGuard-AI",
+    previewType: "clauseguard"
+  },
+  {
+    id: "sentinel-disaster",
+    title: "SENTINEL – Disaster Intelligence",
+    subtitle: "Satellite Analytics & Earth Observation Platform",
+    tagline: "Applying satellite data and intelligent systems to disaster intelligence.",
+    category: "WEB",
+    description: "An intelligent disaster-related project focused on applying technology and AI to disaster intelligence and decision support using real Copernicus satellite observations.",
+    longDescription: "SENTINEL (Satellite Analytics) explores how intelligent systems and Earth observation data can support disaster intelligence and environmental decision-making. It connects to Copernicus Data Space Ecosystem (CDSE) and Sentinel Hub APIs to visualize Sentinel-1 (SAR) radar for flood inundation and Sentinel-2 (MSI) optical indices (RGB, False Color, NDVI, NDWI) with before/after temporal comparison.",
+    problem: "During floods and environmental disasters, decision-makers need accessible, up-to-date satellite views and water/vegetation indicators rather than raw, hard-to-interpret geospatial files.",
+    solution: "A full-stack geospatial web platform with an interactive MapLibre GL map explorer, multispectral index rendering, radar flood detection, and temporal before/after comparison.",
+    howItWorks: [
+      "Select an area of interest on the interactive MapLibre GL world map.",
+      "Choose between Sentinel-2 optical layers (RGB, False Color, NDVI, NDWI) or Sentinel-1 C-SAR radar.",
+      "Compare before-and-after satellite observations on the dual-temporal Compare view.",
+      "Review observation history and environmental analytics charts in the dashboard."
+    ],
+    architecture: [
+      "Frontend: React + TypeScript + Vite + Tailwind CSS",
+      "Mapping & Charts: MapLibre GL + Recharts",
+      "Backend: Python + FastAPI + SQLAlchemy + SQLite",
+      "Imagery & Processing: Copernicus CDSE / Sentinel Hub APIs + OpenCV + SciPy"
+    ],
+    features: [
+      "Interactive MapLibre GL global satellite explorer",
+      "Sentinel-2 optical imagery with RGB, False Color, NDVI, and NDWI layers",
+      "Sentinel-1 C-SAR all-weather radar & flood inundation delineation",
+      "Before/after temporal change detection comparison view",
+      "Observation history tracking and analytical charts"
+    ],
+    technologies: ["React", "TypeScript", "Python", "FastAPI", "MapLibre GL", "OpenCV", "SQLite"],
+    role: "Architected and built the full-stack React/TypeScript frontend, FastAPI geospatial backend, Sentinel Hub API integration, and temporal comparison views.",
+    outcome: "Gained practical experience working with Copernicus Sentinel-1/2 satellite APIs, multispectral band indices (NDVI/NDWI), MapLibre GL rendering, and geospatial backends.",
+    highlights: ["Sentinel-1 & 2 APIs", "Flood & NDWI Analysis", "Before/After Map View"],
+    previewType: "sentinel"
+  },
+  {
+    id: "solarsight-dashboard",
+    title: "SolarSight – Sensor Data Visualization Dashboard",
+    subtitle: "CSV-Based Solar & Weather Sensor Analytics",
+    tagline: "Visualizing and analyzing sensor datasets through interactive charts.",
+    category: "WEB",
+    description: "A dashboard designed to visualize and analyse sensor data using CSV datasets.",
+    longDescription: "SolarSight provides an interactive way to explore solar plant generation and weather sensor data through graphical visualizations, making it easier to understand patterns, anomalies, and variations in collected CSV datasets.",
+    problem: "Raw CSV logs from solar generation and weather sensors are difficult to interpret directly when trying to spot performance drops or environmental trends.",
+    solution: "A React-based analytics dashboard that parses and joins generation and weather CSV files in the browser with PapaParse and renders interactive Recharts visualizations.",
+    howItWorks: [
+      "Upload generation data CSV and weather sensor data CSV files in the Data Reports tab.",
+      "PapaParse processes and joins the sensor datasets by plant ID and timestamp.",
+      "Explore interactive charts across Overview, Plant Monitoring, and Performance Analytics views.",
+      "Inspect alerts, diagnostics, and maintenance summaries derived from the readings."
+    ],
+    architecture: [
+      "Frontend: React + Vite + Tailwind CSS",
+      "CSV Processing: PapaParse (Client-side Parsing & Joining)",
+      "Visualization: Recharts Interactive Graphs",
+      "Backend Integration: Supabase"
+    ],
+    features: [
+      "CSV file-based data input for generation and weather sensors",
+      "Client-side sensor data parsing and dataset joining",
+      "Graphical data visualization with Recharts",
+      "Plant monitoring, performance analytics, and alerts views"
+    ],
+    technologies: ["React", "JavaScript", "Vite", "Tailwind CSS", "Recharts", "PapaParse", "Supabase"],
+    role: "Built the React dashboard views, integrated PapaParse CSV ingestion and dataset joining logic, and configured Recharts visualizations.",
+    outcome: "Learned how to parse and join multi-file CSV sensor streams on the client side and translate time-series readings into clear visual dashboards.",
+    highlights: ["CSV Dataset Joining", "Recharts Visualizations", "Sensor Trend Analytics"],
+    previewType: "solarsight"
+  },
+  {
+    id: "ocr-web-extractor",
+    title: "OCR-Based Text Extraction Website",
+    subtitle: "Old Document Digitizer Web App",
+    tagline: "Upload images, extract text locally with OCR, and download results.",
+    category: "AI / ML",
+    description: "A web application that extracts text from images using Optical Character Recognition (OCR).",
+    longDescription: "The application allows users to upload an image (or capture via browser webcam/IP camera) and extract the text present in it using a local OCR pipeline combining PaddleOCR, a TensorFlow CRNN verification pass, and Ollama (Qwen2.5:7b) text correction. The extracted content is displayed directly on the website and can be downloaded as TXT or JSON.",
+    problem: "Extracting readable digital text from scanned pages, photos, or older documents often requires manual retyping or sending sensitive images to external cloud tools.",
+    solution: "A local Flask web application with a clean HTML/CSS/JavaScript frontend where users upload images, inspect extracted text on-screen, and download the output.",
+    howItWorks: [
+      "Upload an image file (JPG, PNG, BMP, TIFF, WebP) or capture a frame via webcam.",
+      "The Flask backend preprocesses the image with OpenCV and runs PaddleOCR + CRNN.",
+      "Optional local LLM correction via Ollama (Qwen2.5:7b) refines the recognized text.",
+      "View the extracted text directly on the website and download it as TXT or JSON."
+    ],
+    architecture: [
+      "Frontend: HTML5 + CSS3 + Vanilla JavaScript",
+      "Web Server: Python + Flask + Flask-CORS",
+      "OCR & ML: PaddleOCR + TensorFlow CRNN + OpenCV",
+      "Post-Processing: Ollama (Qwen2.5:7b)"
+    ],
+    features: [
+      "Upload images or capture frames via webcam",
+      "Extract text using local PaddleOCR and CRNN pipeline",
+      "Display extracted text directly in the web interface",
+      "Download extracted text as TXT and JSON files"
+    ],
+    technologies: ["Python", "Flask", "PaddleOCR", "TensorFlow", "OpenCV", "Ollama", "HTML5", "CSS3", "JavaScript"],
+    role: "Built the Flask backend endpoints, integrated the PaddleOCR/CRNN/Ollama extraction pipeline, and created the web upload, preview, and download interface.",
+    outcome: "Practiced connecting Python computer vision and OCR pipelines to a responsive web interface with file upload handling and downloadable text exports.",
+    highlights: ["Image Upload & Webcam", "Local PaddleOCR Engine", "View & Download Text"],
+    previewType: "ocrweb"
   }
 ];
 

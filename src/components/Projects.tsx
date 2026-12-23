@@ -8,6 +8,11 @@ import { UniSwapPreview } from './ProjectPreviews/UniSwapPreview';
 import { OCRPreview } from './ProjectPreviews/OCRPreview';
 import { CGAPreview } from './ProjectPreviews/CGAPreview';
 import { FakeNewsPreview } from './ProjectPreviews/FakeNewsPreview';
+import { PackCheckPreview } from './ProjectPreviews/PackCheckPreview';
+import { ClauseGuardPreview } from './ProjectPreviews/ClauseGuardPreview';
+import { SentinelPreview } from './ProjectPreviews/SentinelPreview';
+import { SolarSightPreview } from './ProjectPreviews/SolarSightPreview';
+import { OCRWebPreview } from './ProjectPreviews/OCRWebPreview';
 
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('ALL');
@@ -25,6 +30,11 @@ export const Projects: React.FC = () => {
       case 'ocr': return <OCRPreview />;
       case 'cga': return <CGAPreview />;
       case 'fakenews': return <FakeNewsPreview />;
+      case 'packcheck': return <PackCheckPreview />;
+      case 'clauseguard': return <ClauseGuardPreview />;
+      case 'sentinel': return <SentinelPreview />;
+      case 'solarsight': return <SolarSightPreview />;
+      case 'ocrweb': return <OCRWebPreview />;
       default: return null;
     }
   };
@@ -84,7 +94,7 @@ export const Projects: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-3 mb-3">
                       <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
-                        0{idx + 1} — {project.category}
+                        {String(idx + 1).padStart(2, '0')} — {project.category}
                       </span>
                     </div>
 

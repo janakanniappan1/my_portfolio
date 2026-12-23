@@ -10,14 +10,16 @@ export interface Project {
   longDescription: string;
   problem: string;
   solution: string;
+  howItWorks?: string[];
   architecture: string[];
   features: string[];
   technologies: string[];
+  role?: string;
   outcome: string;
   highlights: string[];
   demoUrl?: string;
   githubUrl?: string;
-  previewType: 'uniswap' | 'ocr' | 'cga' | 'fakenews';
+  previewType: 'uniswap' | 'ocr' | 'cga' | 'fakenews' | 'packcheck' | 'clauseguard' | 'sentinel' | 'solarsight' | 'ocrweb';
 }
 
 export interface SkillCategory {
