@@ -509,6 +509,17 @@ export const ACHIEVEMENTS: Achievement[] = [
     skills: ["Problem Solving", "IT Challenge", "Software Engineering"],
     verified: true,
     certificateUrl: "/certificates/tvs-epic-8.pdf"
+  },
+  {
+    id: "hr-sql-advanced",
+    title: "SQL (Advanced) – HackerRank",
+    issuer: "HackerRank",
+    date: "Verified",
+    category: "CERTIFICATION",
+    description: "Advanced SQL skills certification covering advanced SQL concepts and problem-solving.",
+    skills: ["SQL", "Database Queries", "Problem Solving"],
+    verified: true,
+    certificateUrl: "/certificates/sql-advanced-hackerrank.pdf"
   }
 ];
 
